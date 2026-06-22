@@ -1,14 +1,183 @@
-.container { font-family: Arial, sans-serif; padding: 20px; max-width: 1000px; margin: 0 auto; }
-.filtros { margin-bottom: 20px; }
-.filtros input { padding: 8px; width: 250px; margin-left: 10px; }
-.tabla-desembarques { width: 100%; border-collapse: collapse; margin-top: 10px; }
-.tabla-desembarques th, .tabla-desembarques td { border: 1px solid #ddd; padding: 12px; text-align: left; }
-.tabla-desembarques th { background-color: #004b87; color: white; }
-.badge { padding: 5px 10px; border-radius: 4px; color: white; font-weight: bold; }
-.procesado { background-color: #28a745; }
-.pendiente { background-color: #ffc107; color: black; }
-.rechazado { background-color: #dc3545; }
-button { padding: 6px 12px; cursor: pointer; background-color: #f8f9fa; border: 1px solid #ccc; border-radius: 4px; }
-button:hover { background-color: #e2e6ea; }
-.fila-prioritaria { background-color: #ffeeba; }
-.error-message { color: red; font-weight: bold; }
+/* 1. Variables Globales (Paleta de colores) */
+:root {
+  --primary-color: #005b96;      /* Azul marino corporativo */
+  --primary-hover: #03396c;
+  --bg-color: #e2e8f0;           /* Fondo gris azulado suave */
+  --card-bg: #ffffff;
+  --text-main: #334155;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --radius: 10px;
+}
+
+/* 2. Reseteo y Fondo General */
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+}
+
+/* 3. Contenedor Principal (Estilo Tarjeta) */
+.container {
+  max-width: 1100px;
+  margin: 20px auto;
+  padding: 30px 40px;
+  background-color: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+}
+
+h1 {
+  color: var(--primary-color);
+  font-size: 26px;
+  margin-bottom: 5px;
+  border-bottom: 3px solid var(--primary-color);
+  padding-bottom: 12px;
+}
+
+p {
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+/* 4. Sección de Filtros */
+.filtros {
+  display: flex;
+  align-items: center;
+  margin: 25px 0;
+  padding: 15px 20px;
+  background-color: #f8fafc;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-color);
+}
+
+.filtros label {
+  font-weight: 600;
+  margin-right: 15px;
+  color: var(--primary-color);
+}
+
+.filtros input {
+  flex: 1;
+  max-width: 350px;
+  padding: 10px 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.filtros input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(0, 91, 150, 0.2);
+}
+
+/* 5. Tabla Moderna */
+.tabla-desembarques {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 10px;
+}
+
+.tabla-desembarques th, 
+.tabla-desembarques td {
+  padding: 15px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 14px;
+}
+
+.tabla-desembarques th {
+  background-color: var(--primary-color);
+  color: white;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+/* Bordes redondeados solo para los encabezados de las esquinas */
+.tabla-desembarques th:first-child { border-top-left-radius: 8px; }
+.tabla-desembarques th:last-child { border-top-right-radius: 8px; }
+
+/* Efecto Hover en las filas */
+.tabla-desembarques tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.tabla-desembarques tbody tr:hover {
+  background-color: #f1f5f9;
+}
+
+/* 6. Badges (Etiquetas de Estado estilo "Píldora") */
+.badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: inline-block;
+  text-align: center;
+  min-width: 80px;
+}
+
+/* Colores pastel modernos para los estados */
+.procesado { background-color: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
+.pendiente { background-color: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+.rechazado { background-color: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+
+/* 7. Botones */
+button {
+  padding: 8px 16px;
+  cursor: pointer;
+  background-color: #ffffff;
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  background-color: var(--primary-color);
+  color: #ffffff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* 8. Fila Prioritaria (Destacada) */
+.fila-prioritaria {
+  background-color: #fffbeb !important;
+}
+
+/* Le agregamos una línea naranja a la izquierda para que destaque más */
+.fila-prioritaria td:first-child {
+  border-left: 4px solid #f59e0b;
+}
+
+.fila-prioritaria button {
+  background-color: #f59e0b;
+  color: white;
+  border-color: #f59e0b;
+}
+
+.fila-prioritaria button:hover {
+  background-color: #d97706;
+}
+
+/* 9. Mensajes de Error */
+.error-message {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  padding: 15px;
+  border-radius: var(--radius);
+  border-left: 5px solid #ef4444;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
